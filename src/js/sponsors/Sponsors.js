@@ -3,12 +3,17 @@ import { Container, Row, Image, Col } from 'react-bootstrap';
 import Contact from '../contact/Contact';
 import { Element } from 'react-scroll';
 
+const sponsorImages = import.meta.glob('../../img/sponsors/*', {
+  eager: true,
+  import: 'default',
+});
+
 const SponsorImg = ({ src, imgClass }) => (
   <Col sm={{ span: 10, offset: 1 }}>
     <Image
       fluid
       className={'sponsors-logo ' + imgClass}
-      src={require('../../img/sponsors/' + src)}
+      src={sponsorImages['../../img/sponsors/' + src]}
     />
   </Col>
 );

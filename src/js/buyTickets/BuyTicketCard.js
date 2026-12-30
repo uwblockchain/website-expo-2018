@@ -1,19 +1,19 @@
 import React from 'react';
 import { Card, Row, Col } from 'react-bootstrap';
 
-const BuyTicketCard = props => (
+const BuyTicketCard = (props) => (
   <Card style={{ padding: '1rem' }}>
-    <div className="pl-4">
+    <div className="ps-4">
       <h3 className="card-title">{props.title}</h3>
       <h3 className="card-sub">{props.sub && props.sub} </h3>
     </div>
     <div className="text-center">
       <Row>
         <Col xs={6}>
-          <h1 className="card-price text-right">{props.price}</h1>
+          <h1 className="card-price text-end">{props.price}</h1>
         </Col>
         <Col xs={6}>
-          <h4 className="card-fee text-left"> + {props.fee} fee</h4>
+          <h4 className="card-fee text-start"> + {props.fee} fee</h4>
         </Col>
       </Row>
     </div>

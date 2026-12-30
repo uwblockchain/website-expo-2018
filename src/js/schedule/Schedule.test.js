@@ -1,15 +1,15 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Schedule from './Schedule';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<Schedule />);
+  ({ container } = render(<Schedule />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders at least one item', () => {
-  expect(wrapper.find('Image').length >= 1).toBe(true);
+  expect(container.querySelectorAll('img').length).toBeGreaterThanOrEqual(1);
 });

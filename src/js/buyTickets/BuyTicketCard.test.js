@@ -1,27 +1,29 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import BuyTicketCard from './BuyTicketCard';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<BuyTicketCard title="Students" price="$5" fee="$2.00" />);
+  ({ container } = render(
+    <BuyTicketCard title="Students" price="$5" fee="$2.00" />,
+  ));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the title', () => {
-  expect(wrapper.find('.card-title').length == 1).toBe(true);
+  expect(container.querySelectorAll('.card-title').length).toBe(1);
 });
 
 it('renders the price', () => {
-  expect(wrapper.find('.card-price').length == 1).toBe(true);
+  expect(container.querySelectorAll('.card-price').length).toBe(1);
 });
 
 it('renders the fee', () => {
-  expect(wrapper.find('.card-fee').length == 1).toBe(true);
+  expect(container.querySelectorAll('.card-fee').length).toBe(1);
 });
 
 it('renders the button', () => {
-  expect(wrapper.find('.card-button').length == 1).toBe(true);
+  expect(container.querySelectorAll('.card-button').length).toBe(1);
 });

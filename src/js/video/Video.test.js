@@ -1,11 +1,9 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Video from './Video';
 
-var wrapper;
-
 beforeEach(() => {
-  wrapper = shallow(<Video />);
+  render(<Video />);
 });
 
 it('renders without crashing', () => {});

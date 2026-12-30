@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from 'enzyme';
+import { render } from '@testing-library/react';
 import SpeakerModalContent from './SpeakerModalContent';
 import speakerImg from '../../img/speakers/ahmad-alkabra.jpg';
 
@@ -12,26 +12,26 @@ const SpeakerTest = () => (
   />
 );
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = render(<SpeakerTest />);
+  ({ container } = render(<SpeakerTest />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the image', () => {
-  expect(wrapper.find('.speaker-image').length == 1).toBe(true);
+  expect(container.querySelectorAll('.speaker-image').length).toBe(1);
 });
 
 it('renders the icons', () => {
-  expect(wrapper.find('.speaker-icons').length == 1).toBe(true);
+  expect(container.querySelectorAll('.speaker-icons').length).toBe(1);
 });
 
 it('renders the name', () => {
-  expect(wrapper.find('.speaker-name').length == 1).toBe(true);
+  expect(container.querySelectorAll('.speaker-name').length).toBe(1);
 });
 
 it('renders the body', () => {
-  expect(wrapper.find('.speaker-body').length == 1).toBe(true);
+  expect(container.querySelectorAll('.speaker-body').length).toBe(1);
 });
