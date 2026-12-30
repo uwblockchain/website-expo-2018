@@ -1,4 +1,6 @@
-import { configure } from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
+import { afterEach } from 'vitest';
+import { cleanup } from '@testing-library/react';
 
-configure({ adapter: new Adapter() });
+afterEach(() => {
+  cleanup();
+});

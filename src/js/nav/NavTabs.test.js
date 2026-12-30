@@ -1,15 +1,17 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import NavTabs from './NavTabs';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<NavTabs />);
+  ({ container } = render(<NavTabs />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders at least 1 tab', () => {
-  expect(wrapper.find('#nav-text').length >= 1).toBe(true);
+  expect(container.querySelectorAll('#nav-text').length).toBeGreaterThanOrEqual(
+    1,
+  );
 });

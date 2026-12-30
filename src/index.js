@@ -1,10 +1,10 @@
 import './css/index.scss';
 import React from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import App from './js/App';
 import * as serviceWorker from './js/serviceWorker';
 
-render(<App />, document.getElementById('root'));
+const root = createRoot(document.getElementById('root'));
+root.render(<App />);
 
-// Learn more about service workers: http://bit.ly/CRA-PWA
 serviceWorker.register();

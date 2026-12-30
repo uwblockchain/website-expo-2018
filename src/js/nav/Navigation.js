@@ -6,15 +6,15 @@ import { animateScroll as scroll } from 'react-scroll';
 const buttonLink =
   'https://www.eventbrite.com/e/uw-blockchain-expo-tickets-47000447604';
 
-export const NavButton = () => (
-  <Nav.Item href={buttonLink}>
+export const NavButton = ({ className }) => (
+  <Nav.Item className={className} href={buttonLink}>
     <Button>Get Tickets</Button>
   </Nav.Item>
 );
 
 const NavDate = () => (
-  <div className="pull-left">
-    <Navbar.Text pullLeft id="nav-date">
+  <div className="float-start">
+    <Navbar.Text id="nav-date">
       Oct 13
       <br />
       <span id="nav-year">2018</span>

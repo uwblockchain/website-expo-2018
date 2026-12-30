@@ -1,35 +1,37 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Hero from './Hero';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<Hero />);
+  ({ container } = render(<Hero />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the hero image', () => {
-  expect(wrapper.find('.hero-image').length == 1).toBe(true);
+  expect(container.querySelectorAll('.hero-image').length).toBe(1);
 });
 
 it('renders the hero text', () => {
-  expect(wrapper.find('.hero-text').length == 1).toBe(true);
+  expect(container.querySelectorAll('.hero-text').length).toBe(1);
 });
 
 it('renders the title image', () => {
-  expect(wrapper.find('#title-img').length == 1).toBe(true);
+  expect(container.querySelectorAll('#title-img').length).toBe(1);
 });
 
 it('renders the hero tagline', () => {
-  expect(wrapper.find('#hero-tagline').length == 1).toBe(true);
+  expect(container.querySelectorAll('#hero-tagline').length).toBe(1);
 });
 
 it('renders at least one hero button', () => {
-  expect(wrapper.find('.btn-hero').length >= 1).toBe(true);
+  expect(container.querySelectorAll('.btn-hero').length).toBeGreaterThanOrEqual(
+    1,
+  );
 });
 
 it('renders the hero bottom', () => {
-  expect(wrapper.find('.hero-bottom').length == 1).toBe(true);
+  expect(container.querySelectorAll('.hero-bottom').length).toBe(1);
 });

@@ -1,27 +1,29 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Navigation from './Navigation';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<Navigation />);
+  ({ container } = render(<Navigation />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the button', () => {
-  expect(wrapper.find('.button').length == 1).toBe(true);
+  expect(container.querySelectorAll('button').length).toBe(1);
 });
 
 it('renders the title', () => {
-  expect(wrapper.find('.title').length == 1).toBe(true);
+  expect(container.querySelectorAll('#nav-brand').length).toBe(1);
 });
 
 it('renders the date', () => {
-  expect(wrapper.find('.date').length == 1).toBe(true);
+  expect(container.querySelectorAll('#nav-date').length).toBe(1);
 });
 
 it('renders the tabs', () => {
-  expect(wrapper.find('.tabs').length == 1).toBe(true);
+  expect(container.querySelectorAll('#nav-text').length).toBeGreaterThanOrEqual(
+    1,
+  );
 });

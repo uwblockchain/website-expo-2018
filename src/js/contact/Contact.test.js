@@ -1,19 +1,19 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Contact from './Contact';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<Contact />);
+  ({ container } = render(<Contact />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the form', () => {
-  expect(wrapper.find('#gform').length == 1).toBe(true);
+  expect(container.querySelectorAll('#gform').length).toBe(1);
 });
 
 it('renders the submit button', () => {
-  expect(wrapper.find('#contact-form-submit').length == 1).toBe(true);
+  expect(container.querySelectorAll('#contact-form-submit').length).toBe(1);
 });

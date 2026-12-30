@@ -11,18 +11,53 @@ import Footer from './footer/Footer';
 import Hero from './hero/Hero';
 import { Element } from 'react-scroll';
 import loadicon from '../img/loadicon.gif';
-import LoadingScreen from 'react-loading-screen';
 import Speakers from './speakers/Speakers';
 import Advisors from './Advisors';
-// import BackgroundImage from '../img/background.png';
-// import UnderConstruction from './under-construction';
+
+const LoadingScreen = ({
+  loading,
+  bgColor,
+  textColor,
+  logoSrc,
+  text,
+  children,
+}) => (
+  <>
+    {loading && (
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 9999,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: bgColor,
+          color: textColor,
+        }}
+      >
+        {logoSrc && (
+          <img src={logoSrc} alt={text} style={{ marginBottom: '1rem' }} />
+        )}
+        <div>{text}</div>
+      </div>
+    )}
+    {children}
+  </>
+);
+
 export default class App extends React.Component {
   state = {
-    loading: true
+    loading: true,
   };
 
   componentDidMount() {
-    setTimeout(() => this.setState({ loading: false }), 300);
+    this.timer = setTimeout(() => this.setState({ loading: false }), 300);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.timer);
   }
 
   render() {

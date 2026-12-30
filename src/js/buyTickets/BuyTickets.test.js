@@ -1,15 +1,15 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import BuyTickets from './BuyTickets';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<BuyTickets />);
+  ({ container } = render(<BuyTickets />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the three ticket buttons', () => {
-  expect(wrapper.find('.ticket').length == 3).toBe(true);
+  expect(container.querySelectorAll('.card').length).toBe(3);
 });

@@ -1,23 +1,23 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { render } from '@testing-library/react';
 import Footer from './Footer';
 
-var wrapper;
+let container;
 
 beforeEach(() => {
-  wrapper = shallow(<Footer />);
+  ({ container } = render(<Footer />));
 });
 
 it('renders without crashing', () => {});
 
 it('renders the footer', () => {
-  expect(wrapper.find('.footer').length == 1).toBe(true);
+  expect(container.querySelectorAll('.footer').length).toBe(1);
 });
 
 it('renders the footer text', () => {
-  expect(wrapper.find('.footer-text').length == 1).toBe(true);
+  expect(container.querySelectorAll('.footer-text').length).toBe(1);
 });
 
 it('renders the footer button', () => {
-  expect(wrapper.find('.footer-button').length == 1).toBe(true);
+  expect(container.querySelectorAll('.footer-button').length).toBe(1);
 });

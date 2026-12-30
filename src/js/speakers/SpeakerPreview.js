@@ -2,9 +2,14 @@ import React from 'react';
 import { Image, Modal, Button, Col } from 'react-bootstrap';
 import SpeakerModalContent from './SpeakerModalContent';
 
+const speakerImages = import.meta.glob('../../img/speakers/*', {
+  eager: true,
+  import: 'default',
+});
+
 class SpeakerPreview extends React.Component {
   state = {
-    show: false
+    show: false,
   };
 
   handleClose = () => {
@@ -18,7 +23,7 @@ class SpeakerPreview extends React.Component {
   render() {
     const { img, name, job, body, linkedIn, email, twitter } = this.props;
 
-    const imgSrc = require('../../img/speakers/' + img);
+    const imgSrc = speakerImages['../../img/speakers/' + img];
 
     return (
       <Col md={4} id="col">
