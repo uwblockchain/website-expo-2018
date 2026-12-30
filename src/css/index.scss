@@ -271,11 +271,12 @@ button.modal-button {
 }
 
 .modal-content {
+  --bs-modal-color: white;
   background: inherit !important;
   border: none !important;
   box-shadow: none !important;
   margin-top: 20vh;
-  color: white;
+  color: white !important;
 }
 
 img.hero-image {
