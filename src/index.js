@@ -7,4 +7,4 @@ import * as serviceWorker from './js/serviceWorker';
 const root = createRoot(document.getElementById('root'));
 root.render(<App />);
 
-serviceWorker.register();
+serviceWorker.unregister();
