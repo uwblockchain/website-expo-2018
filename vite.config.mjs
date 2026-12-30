@@ -16,6 +16,8 @@ export default defineConfig({
   plugins: [jsxInJs(), react()],
   build: {
     outDir: 'build',
+    assetsDir: 'static',
+    assetsInlineLimit: 0,
   },
   server: {
     port: 3000,
